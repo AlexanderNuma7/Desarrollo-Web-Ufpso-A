@@ -1,0 +1,76 @@
+/* Estilo general para el cuerpo de la página */
+body {
+    font-family: Arial, sans-serif; 
+    margin: 0; 
+    padding: 20px; 
+    background-color: #f4f4f9; 
+  }
+  
+  /* Título principal */
+  h1 {
+    color: #333; 
+    text-align: center; 
+    margin-bottom: 20px; 
+  }
+  
+  /* Formulario que contiene el input y el botón */
+  form {
+    display: flex; 
+    justify-content: center; 
+    margin-bottom: 20px; 
+  }
+  
+  /* Input de texto donde el usuario escribe la tarea */
+  input {
+    padding: 10px; 
+    margin-right: 10px; 
+    width: 200px; 
+    border-radius: 5px; 
+    border: 1px solid #ddd; 
+  }
+  
+  /* Botón de "Agregar" */
+  button {
+    padding: 10px; 
+    background-color: #4CAF50; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+  }
+  
+  /* Botón de "Agregar" cuando el usuario pasa el mouse */
+  button:hover {
+    background-color: #45a049; /
+  }
+  
+  /* Lista de tareas */
+  ul {
+    list-style-type: none; 
+    padding: 0; 
+  }
+  
+  /* Tarea dentro de la lista */
+  li {
+    background-color: #fff; 
+    padding: 10px; 
+    margin: 5px 0; 
+    border-radius: 5px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+  }
+  
+  /* Botón de Eliminar de cada tarea */
+  li button {
+    background-color: #f44336; 
+    color: white; 
+    border: none; 
+    padding: 5px 10px; 
+    cursor: pointer; 
+  }
+  
+  /* Botón de "Eliminar" cuando el mouse pasa sobre */
+  li button:hover {
+    background-color: #e53935; 
+  }
