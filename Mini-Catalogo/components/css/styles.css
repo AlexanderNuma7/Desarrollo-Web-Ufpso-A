@@ -1,0 +1,67 @@
+body{
+font-family: Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+/* HEADER */
+
+.main-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#2c3e50;
+padding:15px 30px;
+color:white;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+font-weight:bold;
+}
+
+.menu a:hover{
+color:#f1c40f;
+}
+
+/* MAIN */
+
+main{
+padding:30px;
+text-align:center;
+}
+
+#catalogo{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+/* PRODUCTO */
+
+.producto{
+background:white;
+border:1px solid #ccc;
+padding:15px;
+border-radius:8px;
+width:200px;
+box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+.precio{
+color:#27ae60;
+font-weight:bold;
+}
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+background:#2c3e50;
+color:white;
+padding:10px;
+margin-top:40px;
+}
