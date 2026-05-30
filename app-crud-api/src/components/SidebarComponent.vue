@@ -6,7 +6,8 @@
         <router-link class="nav-link" :to="{ name: 'ProductList' }">Productos</router-link>
       </li>
       <li class="nav-item">
-        <a @click="logout" class="nav-link">Cerrar sesión</a>
+        <router-link v-if="!logged" class="nav-link" :to="{ name: 'Login' }">Iniciar sesión</router-link>
+        <a v-else @click="logout" class="nav-link">Cerrar sesión</a>
       </li>
     </ul>
   </nav>
@@ -15,10 +16,14 @@
 <script>
 export default {
   name: "SidebarComponent",
+  data() {
+    return { logged: !!localStorage.getItem('authenticated') }
+  },
   methods: {
     logout() {
-      localStorage.removeItem('logueado')
-      this.$router.push('/')
+      localStorage.removeItem('authenticated')
+      this.logged = false
+      this.$router.push('/login')
     }
   },
 };
