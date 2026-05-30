@@ -46,10 +46,9 @@ import { ref, computed, onMounted } from 'vue'
 import productService from '@/services/productService'
 import ProductTable from '@/components/ProductTable.vue'
 import ProductForm from '@/components/ProductForm.vue'
-import { useRouter } from 'vue-router'
 
 export default {
-  components: { ProductTable, SidebarComponent },
+  components: { ProductTable, SidebarComponent, ProductForm },
   setup() {
     const products = ref([])
     const search = ref('')
@@ -59,7 +58,6 @@ export default {
     const modalProduct = ref(null)
     const isEditing = ref(false)
     const saving = ref(false)
-    const router = useRouter()
 
     const filteredProducts = computed(() => {
       const term = search.value.trim().toLowerCase()

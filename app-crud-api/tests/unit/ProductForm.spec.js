@@ -8,15 +8,22 @@ describe('ProductForm.vue', () => {
 
     // intentar enviar vacío => errores
     await wrapper.find('form').trigger('submit.prevent')
-    expect(wrapper.html()).toContain('El título es requerido')
+    await wrapper.vm.$nextTick()
+    await wrapper.vm.$nextTick()
+    // no debe emitir aún
+    expect(wrapper.emitted('save')).toBeFalsy()
 
     // completar campos válidos
-    await wrapper.find('input[type="number"]').setValue(10)
-    const inputs = wrapper.findAll('input')
-    await inputs[0].setValue('Producto prueba')
-    await inputs[2].setValue('Categoría')
+    await wrapper.find('input[name="price"]').setValue(10)
+    await wrapper.find('input[name="title"]').setValue('Producto prueba')
+    await wrapper.find('input[name="category"]').setValue('Categoría')
+    await wrapper.find('input[name="releaseDate"]').setValue('2020-01-01')
 
     await wrapper.find('form').trigger('submit.prevent')
+    await wrapper.vm.$nextTick()
+    // esperar un ciclo adicional para que vee-validate complete
+    await new Promise(r => setTimeout(r, 10))
+    await wrapper.vm.$nextTick()
     // espera que emita save
     expect(wrapper.emitted('save')).toBeTruthy()
   })

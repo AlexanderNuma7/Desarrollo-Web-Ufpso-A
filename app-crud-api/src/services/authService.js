@@ -1,7 +1,8 @@
 let _authenticated = !!localStorage.getItem('authenticated')
 
 export default {
-  login(username, password) {
+  // Eliminamos los parámetros innecesarios
+  login() {
     // Simulación simple: acepta cualquier usuario/contraseña
     _authenticated = true
     localStorage.setItem('authenticated', '1')
@@ -15,3 +16,4 @@ export default {
     return !!_authenticated
   }
 }
+

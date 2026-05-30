@@ -2,26 +2,32 @@
   <form @submit.prevent="onSubmit">
     <div class="mb-3">
       <label class="form-label">Título</label>
-      <input v-model="local.title" class="form-control" />
-      <div v-if="errors.title" class="text-danger small">{{ errors.title }}</div>
+      <input name="title" v-model="title" class="form-control" />
+      <div v-if="titleError" class="text-danger small">{{ titleError }}</div>
     </div>
 
     <div class="mb-3 row">
       <div class="col">
         <label class="form-label">Precio</label>
-        <input v-model.number="local.price" type="number" step="0.01" min="0" class="form-control" />
-        <div v-if="errors.price" class="text-danger small">{{ errors.price }}</div>
+        <input name="price" v-model.number="price" type="number" step="0.01" min="0" class="form-control" />
+        <div v-if="priceError" class="text-danger small">{{ priceError }}</div>
       </div>
       <div class="col">
         <label class="form-label">Categoría</label>
-        <input v-model="local.category" class="form-control" />
-        <div v-if="errors.category" class="text-danger small">{{ errors.category }}</div>
+        <input name="category" v-model="category" class="form-control" />
+        <div v-if="categoryError" class="text-danger small">{{ categoryError }}</div>
       </div>
     </div>
 
     <div class="mb-3">
       <label class="form-label">Descripción</label>
-      <textarea v-model="local.description" rows="3" class="form-control"></textarea>
+      <textarea name="description" v-model="description" rows="3" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Fecha</label>
+      <input name="releaseDate" v-model="releaseDate" type="date" class="form-control" />
+      <div v-if="releaseDateError" class="text-danger small">{{ releaseDateError }}</div>
     </div>
 
     <div class="d-flex justify-content-end">
@@ -35,18 +41,20 @@
 </template>
 
 <script>
-import { reactive, toRefs, watch } from 'vue'
-import { validate as validateYup } from 'yup'
+import { watch } from 'vue'
+import { useForm, useField } from 'vee-validate'
 import * as yup from 'yup'
 
 const schema = yup.object({
   title: yup.string().required('El título es requerido'),
   price: yup.number().typeError('Precio inválido').required('El precio es requerido').min(0, 'El precio no puede ser negativo'),
   category: yup.string().required('La categoría es requerida'),
-  description: yup.string().optional()
+  description: yup.string().optional(),
+  releaseDate: yup.date().required('La fecha es requerida').min(new Date('2000-01-01'), 'La fecha es muy antigua').max(new Date(), 'La fecha no puede ser futura')
 })
 
 export default {
+  emits: ['save','cancel'],
   props: {
     product: {
       type: Object,
@@ -58,49 +66,54 @@ export default {
     }
   },
   setup(props, { emit }) {
-    const local = reactive({
+    const initial = {
       title: '',
       price: null,
       category: '',
-      description: ''
+      description: '',
+      releaseDate: ''
+    }
+
+    const { handleSubmit, setFieldValue } = useForm({
+      validationSchema: schema,
+      initialValues: initial
     })
 
-    const errors = reactive({})
+    const { value: title, errorMessage: titleError } = useField('title')
+    const { value: price, errorMessage: priceError } = useField('price')
+    const { value: category, errorMessage: categoryError } = useField('category')
+    const { value: description, errorMessage: descriptionError } = useField('description')
+    const { value: releaseDate, errorMessage: releaseDateError } = useField('releaseDate')
 
     const resetFromProps = () => {
       if (props.product) {
-        local.title = props.product.title ?? ''
-        local.price = props.product.price ?? null
-        local.category = props.product.category ?? ''
-        local.description = props.product.description ?? ''
+        setFieldValue('title', props.product.title ?? '')
+        setFieldValue('price', props.product.price ?? null)
+        setFieldValue('category', props.product.category ?? '')
+        setFieldValue('description', props.product.description ?? '')
+        setFieldValue('releaseDate', props.product.releaseDate ?? '')
       } else {
-        local.title = ''
-        local.price = null
-        local.category = ''
-        local.description = ''
+        setFieldValue('title', initial.title)
+        setFieldValue('price', initial.price)
+        setFieldValue('category', initial.category)
+        setFieldValue('description', initial.description)
+        setFieldValue('releaseDate', initial.releaseDate)
       }
     }
 
     watch(() => props.product, resetFromProps, { immediate: true })
 
-    async function onSubmit() {
-      // validar con yup
-      try {
-        errors.title = null
-        errors.price = null
-        errors.category = null
-        await schema.validate({ ...local }, { abortEarly: false })
-        emit('save', { ...local })
-      } catch (err) {
-        if (err.inner && err.inner.length) {
-          err.inner.forEach(e => { errors[e.path] = e.message })
-        } else if (err.path) {
-          errors[err.path] = err.message
-        }
-      }
+    const onValid = (vals) => {
+      emit('save', { ...vals })
     }
 
-    return { ...toRefs(local), local, onSubmit, errors }
+    const onInvalid = () => {
+      // validation failed; errors are exposed via errorMessage refs
+    }
+
+    const onSubmit = handleSubmit(onValid, onInvalid)
+
+    return { title, price, category, description, releaseDate, titleError, priceError, categoryError, descriptionError, releaseDateError, onSubmit }
   }
 }
 </script>
